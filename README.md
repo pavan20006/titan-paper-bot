@@ -30,3 +30,26 @@ no slippage, funding, order-book effects or maintenance margin. Its weekly
 reports show volume, fees, fills, paper faucet credits, liquidations and equity.
 Titan account onboarding, faucet calls, order placement, points and rank require
 a separate testnet integration.
+
+## One-minute BTC candle strategy
+
+```sh
+python3 minute_strategy.py --csv btc-1m.csv
+```
+
+Supply consecutive BTC candles with timezone-aware opening timestamps and the
+columns `timestamp,open,high,low,close`. A green closed candle signals a long,
+a red one signals a short, and a doji is skipped. The simulated position is
+0.1 BTC at 20× isolated leverage. The previous candle's low or high sets the
+stop, and the target is twice the risk from the simulated fill.
+
+The replay enters at the next candle's opening price. If both exits are
+touched within a candle and neither triggered at its open, it assumes the
+stop went first. The default simulated taker fee is 4 bps per fill. The
+liquidation check is an approximation that excludes maintenance margin,
+and the replay does not model a collateral balance, funding, or exchange
+liquidations. Positions still open at the end are reported separately.
+
+For a future live adapter, verify the exact isolated liquidation price using
+Titan, recompute the target from the confirmed fill, and verify both
+exchange-side reduce-only exits. This replay places no Titan orders.
