@@ -1,4 +1,6 @@
-# Titan strategy paper bot
+# Titan Paper Trading Bot
+
+An offline Python simulator for BTC, ETH, and SOL perpetual futures. Replay trading strategies using synthetic or CSV price data, including a one-minute BTC strategy with a 1:2 risk-to-reward target. The bot reports simulated fills, fees, and trading volume.
 
 Run with Python 3.10 or newer. The runner works offline and requires no dependencies.
 
