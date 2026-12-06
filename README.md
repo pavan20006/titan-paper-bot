@@ -34,8 +34,11 @@ a separate testnet integration.
 ## One-minute BTC candle strategy
 
 ```sh
-python3 minute_strategy.py --csv btc-1m.csv
+python3 minute_strategy.py --csv examples/btc-1m.csv
 ```
+
+The synthetic example opens at 44,100, sets the stop at 43,950, and exits
+at the 44,400 target. Replace the example file with your own data for a replay.
 
 Supply consecutive BTC candles with timezone-aware opening timestamps and the
 columns `timestamp,open,high,low,close`. A green closed candle signals a long,
